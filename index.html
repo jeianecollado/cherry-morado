@@ -334,6 +334,26 @@ section{padding:90px 0 0}
 .empty-coll{display:flex;align-items:center;gap:20px;padding:22px;border-radius:16px;border:1px dashed var(--line);background:var(--card)}
 .empty-coll svg{width:40px;height:40px;color:var(--lilac);flex:none}
 
+/* ---------- featured canva deck ---------- */
+.deck{padding:30px;margin-bottom:26px;display:flex;flex-direction:column;gap:18px}
+.deck-head{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+.deck-head .cat{font-family:var(--mono);font-size:10.5px;color:var(--lilac-deep);text-transform:uppercase;letter-spacing:.1em}
+.deck-head h3{font-family:var(--serif);font-size:32px;font-weight:500;color:var(--ink);line-height:1.1;margin:4px 0 8px}
+.deck-head p{font-size:13.5px;max-width:560px}
+.deck-tabs{display:flex;gap:10px}
+.deck-tab{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 18px 12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:all .3s}
+.deck-tab svg{width:26px;height:26px;color:var(--lilac-deep);flex:none}
+.deck-tab b{display:block;font-weight:600;font-size:13px}
+.deck-tab small{display:block;font-size:11px;color:var(--muted)}
+.deck-tab:hover{border-color:var(--lilac)}
+.deck-tab.on{background:var(--lilac);border-color:var(--lilac);color:#fff;box-shadow:0 12px 26px -14px var(--lilac-deep)}
+.deck-tab.on svg,.deck-tab.on small{color:#fff}
+[data-theme="dark"] .deck-tab.on,[data-theme="dark"] .deck-tab.on svg,[data-theme="dark"] .deck-tab.on small{color:#24192a}
+.deck-frame{position:relative;width:100%;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#0e0f14;border:1px solid var(--line)}
+.deck-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+@media (max-width:900px){.deck-head{grid-template-columns:1fr}.deck-frame{aspect-ratio:4/5}}
+@media (max-width:640px){.deck{padding:20px}.deck-tabs{flex-direction:column}}
+
 /* ---------- traits ---------- */
 .traits{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .traits.one{grid-template-columns:1fr}
@@ -787,8 +807,37 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
     <div class="head reveal">
       <span class="kicker"><svg><use href="#spark"/></svg>Portfolio</span>
       <h2 class="title">Selected <span class="script">work</span></h2>
-      <p class="sub">Real estate marketing pieces from my Google Drive. Click any piece to view it full size.</p>
+      <p class="sub">Real estate and condo marketing layouts I designed, plus individual pieces from my Google Drive.</p>
     </div>
+
+    <!-- featured Canva deck -->
+    <article class="panel deck reveal" id="deck">
+      <div class="deck-head">
+        <div>
+          <div class="cat">Featured · Canva</div>
+          <h3>Real estate &amp; condo layouts</h3>
+          <p>Brochure pages, lifestyle posts and listing ads for Aurida by CrownAsia homes and Soleia condominiums in Butuan City. 97 pages; use the arrows to flip through.</p>
+        </div>
+        <div class="deck-tabs" role="tablist" aria-label="Choose a layout">
+          <button class="deck-tab on" role="tab" aria-selected="true" data-page="1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            <span><b>Real estate layout</b><small>Aurida houses · from page 1</small></span>
+          </button>
+          <button class="deck-tab" role="tab" aria-selected="false" data-page="47">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="1"/><path d="M9 6h2M13 6h2M9 10h2M13 10h2M9 14h2M13 14h2M10 22v-4h4v4"/></svg>
+            <span><b>Condo layout</b><small>Soleia units · from page 47</small></span>
+          </button>
+        </div>
+      </div>
+      <div class="deck-frame">
+        <iframe id="deckFrame" title="Real estate and condo layouts by Cherry Pink Morado (Canva)" loading="lazy" allow="fullscreen" allowfullscreen
+          src="https://www.canva.com/design/DAHX86kXufU/kgp7rGfua9QsnHrQ43KlWw/view?embed#1"></iframe>
+      </div>
+      <div class="coll-foot">
+        <a class="btn btn-line btn-sm" href="https://www.canva.com/design/DAHX86kXufU/kgp7rGfua9QsnHrQ43KlWw/view" target="_blank" rel="noopener">Open in Canva <svg><use href="#arrow"/></svg></a>
+      </div>
+    </article>
+
     <div class="filters reveal" id="filters"></div>
     <div class="colls" id="colls"></div>
   </div>
@@ -913,6 +962,15 @@ collsEl.addEventListener('click',e=>{
   const t=e.target.closest('.tile'); if(t) openLb(t.dataset.coll,+t.dataset.i);
 });
 document.querySelectorAll('[data-open-coll]').forEach(b=>b.addEventListener('click',()=>openLb(b.dataset.openColl,0)));
+
+/* ---------- featured canva deck tabs ---------- */
+const DECK = "https://www.canva.com/design/DAHX86kXufU/kgp7rGfua9QsnHrQ43KlWw/view?embed#";
+const deckFrame = document.getElementById('deckFrame');
+document.querySelectorAll('.deck-tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.deck-tab').forEach(x=>{const on=x===t;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+  deckFrame.src = 'about:blank';
+  setTimeout(()=>{deckFrame.src = DECK + t.dataset.page;},50);
+}));
 
 /* ---------- lightbox ---------- */
 const lb=document.getElementById('lb'),lbFrame=document.getElementById('lbFrame');
