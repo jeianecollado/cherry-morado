@@ -175,6 +175,9 @@ section{padding:90px 0 0}
 .hero h1 span{background:linear-gradient(100deg,var(--ink) 30%,var(--lilac-deep));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero .role{font-family:var(--serif);font-size:25px;color:var(--ink);margin-top:14px;font-style:italic}
 .hero p.lede{max-width:470px;margin-top:14px}
+.hero-skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;max-width:520px}
+.hero-skills span{display:inline-flex;align-items:center;gap:7px;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:12px;font-weight:500;color:var(--ink)}
+.hero-skills svg{width:14px;height:14px;color:var(--lilac-deep)}
 .typing{margin-top:18px;font-family:var(--mono);font-size:13.5px;color:var(--lilac-deep);min-height:22px}
 .typing::before{content:"> ";color:var(--muted)}
 .typing .cur{display:inline-block;width:8px;height:16px;background:var(--lilac);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
@@ -547,6 +550,12 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
         <h1><span>Cherry Pink<br>Morado</span></h1>
         <div class="role">Marketing Management graduate, Cum Laude</div>
         <p class="lede">I create paid ads, manage social media, design marketing graphics and build email campaigns, and I bring the same care and accuracy to finance records, recruitment and client billing.</p>
+        <div class="hero-skills">
+          <span><svg><use href="#target"/></svg>Paid Ads</span>
+          <span><svg><use href="#chat"/></svg>Social Media Management</span>
+          <span><svg><use href="#pen"/></svg>Graphic Design</span>
+          <span><svg><use href="#mail"/></svg>Email Marketing</span>
+        </div>
         <div class="typing" aria-live="polite"><span id="typed"></span><span class="cur"></span></div>
         <div class="hero-actions">
           <a href="#portfolio" class="btn btn-fill">View my work <svg><use href="#arrow"/></svg></a>
@@ -583,33 +592,34 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
 
     <!-- desk window -->
     <div class="panel desk reveal" id="desk">
-      <div class="desk-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">cherry/desk/today.md</span><span class="live">On it</span></div>
+      <div class="desk-bar"><span class="dots"><i></i><i></i><i></i></span><span class="file">cherry/desk/this-week.md</span><span class="live">On it</span></div>
       <div class="tree">
-        <div>▾ desk</div>
-        <div class="on">&nbsp;&nbsp;today.md</div>
-        <div>&nbsp;&nbsp;collections.xlsx</div>
-        <div>&nbsp;&nbsp;soa-records/</div>
         <div>▾ marketing</div>
-        <div>&nbsp;&nbsp;job-posts/</div>
+        <div>&nbsp;&nbsp;paid-ads/</div>
+        <div>&nbsp;&nbsp;social-content/</div>
+        <div>&nbsp;&nbsp;designs/</div>
+        <div>&nbsp;&nbsp;email-campaigns/</div>
+        <div>▾ operations</div>
+        <div class="on">&nbsp;&nbsp;this-week.md</div>
+        <div>&nbsp;&nbsp;soa-records/</div>
         <div>&nbsp;&nbsp;applicants/</div>
-        <div>&nbsp;&nbsp;graphics/</div>
       </div>
       <div class="todo">
-        <h4>A typical day, done right</h4>
+        <h4>A typical week, done right</h4>
         <ul id="todo">
-          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Record today's Statements of Account</span><span class="tag">finance</span></li>
-          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Publish hiring post on the Facebook page</span><span class="tag">marketing</span></li>
-          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Guide new applicants through the process</span><span class="tag">recruitment</span></li>
-          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Issue billing statements &amp; official receipts</span><span class="tag">billing</span></li>
-          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Confirm payment schedules with clients</span><span class="tag">collections</span></li>
-          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Update the daily collection report</span><span class="tag">reporting</span></li>
+          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Launch listing ad creatives for the new condo units</span><span class="tag">paid ads</span></li>
+          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Plan and schedule this week's page posts</span><span class="tag">social media</span></li>
+          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Design brochure pages and social graphics in Canva</span><span class="tag">design</span></li>
+          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Build and send the monthly newsletter</span><span class="tag">email</span></li>
+          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Reply to inquiries and guide new applicants</span><span class="tag">recruitment</span></li>
+          <li><span class="box"><svg><use href="#check"/></svg></span><span class="t">Record SOAs and update the collection report</span><span class="tag">finance</span></li>
         </ul>
       </div>
       <div class="desk-side">
-        <div class="meter"><div><span>Records accuracy</span><span>Top priority</span></div><span class="track"><i data-w="100%"></i></span></div>
+        <div class="meter"><div><span>Brand consistency</span><span>Every post</span></div><span class="track"><i data-w="100%"></i></span></div>
         <div class="meter"><div><span>Deadlines met</span><span>On time</span></div><span class="track"><i data-w="100%"></i></span></div>
-        <div class="meter"><div><span>Learning new tools</span><span>Always</span></div><span class="track"><i data-w="85%"></i></span></div>
-        <div class="note">organized, accurate &amp; kind</div>
+        <div class="meter"><div><span>Records accuracy</span><span>Top priority</span></div><span class="track"><i data-w="85%"></i></span></div>
+        <div class="note">creative, organized &amp; kind</div>
       </div>
     </div>
   </div>
@@ -634,7 +644,8 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
       <div class="panel facts">
         <div class="fact"><span class="ic"><svg><use href="#cap"/></svg></span><div><small>Degree</small><b>BSBA, Major in Marketing Management</b></div></div>
         <div class="fact"><span class="ic"><svg><use href="#star"/></svg></span><div><small>Honors</small><b>Cum Laude · Academic Achiever 2022–2026</b></div></div>
-        <div class="fact"><span class="ic"><svg><use href="#brief"/></svg></span><div><small>Experience</small><b>Digital Marketing, Finance, Recruitment &amp; Collections</b></div></div>
+        <div class="fact"><span class="ic"><svg><use href="#target"/></svg></span><div><small>Core expertise</small><b>Paid Ads · Social Media Management · Graphic Design · Email Marketing</b></div></div>
+        <div class="fact"><span class="ic"><svg><use href="#brief"/></svg></span><div><small>Also experienced in</small><b>Finance Records, Recruitment, Billing &amp; Collections</b></div></div>
         <div class="fact"><span class="ic"><svg><use href="#pin"/></svg></span><div><small>Based in</small><b>Butuan City, Philippines</b></div></div>
         <div class="quote">
           <p>"Committed to continuous learning, professional growth, and delivering high-quality work."</p>
