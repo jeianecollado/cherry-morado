@@ -199,6 +199,8 @@ section{padding:90px 0 0}
 .portrait .ph div{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;transition:transform .8s ease}
 .portrait .ph div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(60,35,70,.28));pointer-events:none}
+.portrait::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border:1.5px solid var(--lilac);border-radius:34px;z-index:-1;transition:transform .5s ease}
+.portrait:hover::before{transform:translate(10px,10px)}
 .portrait:hover img{transform:scale(1.03)}
 .cred{position:absolute;left:-34px;bottom:30px;display:flex;align-items:center;gap:11px;padding:10px 16px 10px 10px;border-radius:18px;background:var(--card-solid);border:1px solid var(--line);box-shadow:0 20px 40px -20px var(--lilac-deep);z-index:3}
 .cred .ic{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--lilac),var(--lilac-deep));color:#fff;display:grid;place-items:center;flex:none}
