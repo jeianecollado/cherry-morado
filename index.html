@@ -165,7 +165,7 @@ section{padding:90px 0 0}
 
 /* ---------- hero ---------- */
 .hero{padding-top:100px}
-.hero-card{display:grid;grid-template-columns:1fr auto;gap:56px;padding:70px 64px 56px;min-height:640px}
+.hero-card{display:grid;grid-template-columns:1fr auto;gap:40px;padding:70px 64px 56px;min-height:640px}
 .pill{display:inline-flex;align-items:center;gap:10px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
   font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--lilac-deep)}
 .pill b{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(95,174,139,.6);animation:ping 2s infinite}
@@ -192,16 +192,13 @@ section{padding:90px 0 0}
 .mouse::after{content:"";position:absolute;left:50%;top:5px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:var(--lilac);animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(8px);opacity:0}}
 
-.hero-visual{position:relative;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.hero-visual{position:relative;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center}
 .arch-wrap{position:relative;justify-self:center}
-.portrait{position:relative;width:300px;height:372px;z-index:2;isolation:isolate}
-.portrait::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border:1.5px solid var(--lilac);border-radius:34px;z-index:-1;transition:transform .5s ease}
-.portrait::after{content:"";position:absolute;top:-26px;right:-26px;width:96px;height:96px;background-image:radial-gradient(var(--lilac) 1.5px,transparent 1.7px);background-size:12px 12px;opacity:.55;z-index:-2}
+.portrait{position:relative;width:280px;height:348px;z-index:2;isolation:isolate}
 .portrait .ph{width:100%;height:100%;border-radius:34px;padding:5px;background:linear-gradient(150deg,var(--lilac) 0%,#f6dcea 48%,var(--lilac-deep) 100%);box-shadow:0 36px 64px -30px var(--lilac-deep)}
 .portrait .ph div{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden}
 .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;transition:transform .8s ease}
 .portrait .ph div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(60,35,70,.28));pointer-events:none}
-.portrait:hover::before{transform:translate(10px,10px)}
 .portrait:hover img{transform:scale(1.03)}
 .cred{position:absolute;left:-34px;bottom:30px;display:flex;align-items:center;gap:11px;padding:10px 16px 10px 10px;border-radius:18px;background:var(--card-solid);border:1px solid var(--line);box-shadow:0 20px 40px -20px var(--lilac-deep);z-index:3}
 .cred .ic{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--lilac),var(--lilac-deep));color:#fff;display:grid;place-items:center;flex:none}
