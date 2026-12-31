@@ -194,12 +194,21 @@ section{padding:90px 0 0}
 
 .hero-visual{position:relative;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
 .arch-wrap{position:relative;justify-self:center}
-.arch{width:290px;height:390px;border-radius:150px 150px 26px 26px;overflow:hidden;border:7px solid color-mix(in srgb,var(--card-solid) 85%,transparent);box-shadow:0 30px 60px -28px var(--lilac-deep);position:relative;z-index:2}
-.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.portrait{position:relative;width:300px;height:372px;z-index:2;isolation:isolate}
+.portrait::before{content:"";position:absolute;inset:0;transform:translate(18px,18px);border:1.5px solid var(--lilac);border-radius:34px;z-index:-1;transition:transform .5s ease}
+.portrait::after{content:"";position:absolute;top:-26px;right:-26px;width:96px;height:96px;background-image:radial-gradient(var(--lilac) 1.5px,transparent 1.7px);background-size:12px 12px;opacity:.55;z-index:-2}
+.portrait .ph{width:100%;height:100%;border-radius:34px;padding:5px;background:linear-gradient(150deg,var(--lilac) 0%,#f6dcea 48%,var(--lilac-deep) 100%);box-shadow:0 36px 64px -30px var(--lilac-deep)}
+.portrait .ph div{position:relative;width:100%;height:100%;border-radius:29px;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block;transition:transform .8s ease}
+.portrait .ph div::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(60,35,70,.28));pointer-events:none}
+.portrait:hover::before{transform:translate(10px,10px)}
+.portrait:hover img{transform:scale(1.03)}
+.cred{position:absolute;left:-34px;bottom:30px;display:flex;align-items:center;gap:11px;padding:10px 16px 10px 10px;border-radius:18px;background:var(--card-solid);border:1px solid var(--line);box-shadow:0 20px 40px -20px var(--lilac-deep);z-index:3}
+.cred .ic{width:38px;height:38px;border-radius:12px;background:linear-gradient(140deg,var(--lilac),var(--lilac-deep));color:#fff;display:grid;place-items:center;flex:none}
+.cred .ic svg{width:19px;height:19px}
+.cred b{display:block;font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.1;color:var(--ink)}
+.cred small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac-deep);margin-top:2px}
 .halo{position:absolute;inset:-50px;border-radius:50%;background:radial-gradient(circle,var(--lilac-soft) 0%,transparent 68%);z-index:0}
-.badge{position:absolute;left:-28px;bottom:-10px;width:118px;height:118px;border-radius:50%;background:var(--lilac);color:#fff;z-index:3;box-shadow:0 18px 36px -16px var(--lilac-deep)}
-.badge svg{position:absolute;inset:0;animation:spin 26s linear infinite}
-.badge span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--script);font-size:46px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .sprig{position:absolute;pointer-events:none;z-index:3}
 .side{display:flex;flex-direction:column;gap:14px}
@@ -469,8 +478,8 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
   section{padding-top:70px}
   .hero-card{padding:40px 22px}
   .hero-visual{grid-template-columns:1fr;gap:26px}
-  .arch{width:240px;height:320px}
-  .badge{left:-30px;width:96px;height:96px}.badge span{font-size:38px}
+  .portrait{width:250px;height:310px}
+  .cred{left:-18px;bottom:22px}
   .stats{display:grid;grid-template-columns:1fr 1fr}
   .desk{grid-template-columns:1fr}.desk-side{border-left:0;border-top:1px solid var(--line)}
   .todo li .tag{display:none}
@@ -588,12 +597,9 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
       <div class="hero-visual reveal d2">
         <div class="arch-wrap">
           <div class="halo"></div>
-          <div class="arch"><img src="images/cherry.png" alt="Portrait of Cherry Pink C. Morado"></div>
-          <svg class="sprig" style="right:-46px;bottom:-24px;width:110px;height:250px;transform:rotate(14deg)"><use href="#lavender"/></svg>
-          <div class="badge" aria-hidden="true">
-            <svg viewBox="0 0 118 118"><defs><path id="circ" d="M59,59 m-42,0 a42,42 0 1,1 84,0 a42,42 0 1,1 -84,0"/></defs>
-              <text font-family="Montserrat" font-size="8.6" letter-spacing="2.6" fill="#fff"><textPath href="#circ">CUM LAUDE · CLASS OF 2026 ·</textPath></text></svg>
-            <span>C</span>
+          <div class="portrait">
+            <div class="ph"><div><img src="images/cherry.png" alt="Portrait of Cherry Pink C. Morado"></div></div>
+            <div class="cred"><span class="ic"><svg><use href="#target"/></svg></span><span><b>Marketing Specialist</b><small>Digital &amp; Social Media</small></span></div>
           </div>
         </div>
         <div class="side">
