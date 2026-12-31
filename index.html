@@ -346,6 +346,8 @@ section{padding:90px 0 0}
 .tile:hover::after{opacity:1;transform:none}
 .tile.vid{aspect-ratio:9/16;background:linear-gradient(160deg,#3a2c41,#1b1420)}
 .tile.vid.sq{aspect-ratio:1/1}
+.tile.tall{aspect-ratio:9/16}
+.tile.tall img{object-position:center}
 .tile.vid img{object-position:center}
 .tile.vid::after{opacity:1;transform:none;font-weight:500}
 .tile .play{position:absolute;left:50%;top:46%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .3s,background .3s}
@@ -887,7 +889,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
     <div class="head reveal">
       <span class="kicker"><svg><use href="#spark"/></svg>Portfolio</span>
       <h2 class="title">Selected <span class="script">work</span></h2>
-      <p class="sub">Real estate and condo layouts, email campaigns, video edits and listing graphics I created. Click any piece to view it full size.</p>
+      <p class="sub">Real estate and condo layouts, social media posts, email campaigns, video edits and listing graphics I created. Click any piece to view it full size.</p>
     </div>
 
     <!-- featured Canva deck -->
@@ -1005,6 +1007,10 @@ const DRIVE = "https://drive.google.com/drive/folders/";
 const COLLS = [
   {id:"email",cat:"Email marketing",title:"Email campaigns",wide:true,desc:"Newsletters, mentorship spotlights, event invitations and promotional emails: clear layouts, strong headlines and one focused call to action each.",folder:"1qsqWXslT01PqmxjlbRuTLeg8ehsT24Sz",
    items:[["Email 01","1JR0M8cAnCjQoUufjBGS75bRkM8SnlFsB"],["Email 02","16YDfDS1yauwO2e9OTC4kTBl16TB51FjB"],["Email 03","1MPmaJUcd_1-Q2puGizreF11AwA-9r46l"],["Email 04","1keigkHGt8tjgbTwaswhangbNMilz9dyH"],["Email 05","1TQ1YO5fyS4UvZh3Kyb7JEhwd2mZtwiR3"],["Email 06","1L0CR314JxVRSn8q4yDHBitm_1jBtj2GM"],["Email 07","1FwnHrlwH0tnnMK2blq2eLN-kCKeuw9hX"],["Email 08","1e73eWDDubHg73Q0jY6wl1gtp341Dd-SB"],["Email 09","1xICdDQybiM0KI0W4DVSwGMYy4VouvvoU"],["Email 10","1hrJCKcIRU34MOuuzeDXo0v-QGZnRuZ05"],["Email 11","1CTXDoqsJHJYkuTswPBkUI0ghvDrwxG6K"],["Email 12","1m21MH4p6N5w4t7zGYdi_5x-ps9rCuWFp"],["Email 13","1ktXHnjwul78mR97yLP-Hln20L2UmDkrF"],["Email 14","12BMxGOJlDem2RcJkWfFD4wf10rIcQ3V3"],["Email 15","1xcUMrW81bSPePhHSK5B5Q-f8vZN5nQX5"],["Real estate email","1z4p_tapL0ts5MtZEkZNL8xogqWNITgml"]]},
+  {id:"social-posts",cat:"Social media",title:"Platform posting",wide:true,desc:"Feed posts, event flyers and promo videos for Piedmont Deli &amp; Speakeasy, guided by a content strategy built to turn followers into paying guests.",folder:"1vk0J8Y0NbcEZR-WapA-BKnZ140hCph9a",
+   items:[["Content strategy plan","1tBMuttS1mWbfgyDyjz5YL8CQSU7rjIlT"],["Good Food, Real People post","1fg9x8-vSCIM4XQj7wFTJe6DRvRe57j6q"],["Live music night poster","1dK4cI9C6hcM8a0P6aJzzyp1w9JLta0fe"],["Live Friday event post","1HvdFFKFRPNveT17hC_mb6Ul4yyvBZbR4"],["Deli flyer","1Lltuu02TyFP39uYNwvn5R3l7RDmD4Tgg"],["Deli promo video","10_UIjPgKcMMnWGtBGBpd4IiiIkpAxPR0","v"],["Sandwich teaser post","1986x3txIImm563hsrecnOMsmwE8_sLqK"],["In-store crowd photo","1-SXPV5rBHNTtnt2ZgidC6C6t2Ir9VGvP"],["Captioned agency reel","1tbqrTMJPHBQ3bekn18s84MFoCtgiSfY_","v"]]},
+  {id:"social-stories",cat:"Social media",title:"Scheduled stories",tall:true,wide:true,desc:"A scheduled story series for the Speakeasy at Piedmont: each night reveals a new password, building buzz and bringing guests back.",folder:"1fxc7buAhhcsp0zXKCdCw_U3MhY_qkVl4",
+   items:[["Password: Bee's Knees","1kwRD73Ib1nunSYdVrPvEFBTu7pxtzp6D"],["Password: Bathtub Gin","1Z7EASK2W3mOFFfgnSFz3Pf3hPvYmqaYf"],["Password: Cat's Pajamas","1A75ibJYI-OhWj6r-WK-1-5k0n1nbdAZb"],["Password: Hush Money","1i5ZpSM2SdienYaBxM2I_zyQH7Jh-ETBs"],["Password: Last Call","1ug26PrV7DLJpwc1HBF9JSKKPFeb6PNdy"],["Password: Ankle Deep","1ZI2ozGZl5fcMUQyg4SzOoSG_UjlCX8Ed"]]},
   {id:"vid-fitness",cat:"Video editing",title:"Fitness videos",vid:true,desc:"Coaching promos, exercise tutorials and client testimonials for a fitness brand: tight cuts, captions and on-brand pacing.",folder:"1MS0GFgP1ziFJ2F3rjc3LT3KS6aaOxOiC",
    items:[["Adding Value","1o1HiAdBV5RlmRhdQqkde690NiLFAtkrx"],["Back Squat tutorial","1KXgTVD4rBS1UpzdPyfnnb93Y1hUK4Sky"],["Brand story","1u582KgNrob1Fe3FL5YGLvdkFoaH7ifgA"],["Gym coaching promo","1k6gOV75hRcE9R1xwhpxKU3YwW_Hcvvqq"],["Client testimonials","1xEezzCcliKZJIznJ4h17RMnI3RjokjFP"],["Thrusters tutorial","1KlelBXbAhNGw-s0cSTvH_YCx7hRcLsWX"]]},
   {id:"vid-shorts",cat:"Video editing",title:"Highlight shorts",vid:true,desc:"Short-form highlight edits in Premiere Pro: hooks in the first seconds, dynamic captions and scroll-stopping transitions.",folder:"1OmkRF6xhFLkmoYp5uMbTcC7MnBEQPuGK",
@@ -1028,7 +1034,7 @@ const countFor = cat => visible.filter(c=>cat==="All work"||c.cat===cat).reduce(
 filtersEl.innerHTML = cats.map((c,i)=>`<button class="filter${i?'':' on'}" data-cat="${c}">${c}<i>${visible.filter(x=>c==="All work"||x.cat===c).length}</i></button>`).join('');
 
 collsEl.innerHTML = visible.map(c=>{
-  const tiles = c.items.map((it,i)=>`<button class="tile${c.vid?(c.square?' vid sq':' vid'):''}${i>=SHOW?' more-hidden':''}" data-coll="${c.id}" data-i="${i}" data-label="${it[0]}" aria-label="View ${it[0]}"><img loading="lazy" src="${thumb(it[1])}" alt="${it[0]}">${c.vid?'<span class="play" aria-hidden="true"></span>':''}</button>`).join('');
+  const tiles = c.items.map((it,i)=>`<button class="tile${c.vid?(c.square?' vid sq':' vid'):''}${c.tall?' tall':''}${i>=SHOW?' more-hidden':''}" data-coll="${c.id}" data-i="${i}" data-label="${it[0]}" aria-label="View ${it[0]}"><img loading="lazy" src="${thumb(it[1])}" alt="${it[0]}">${c.vid||it[2]==='v'?'<span class="play" aria-hidden="true"></span>':''}</button>`).join('');
   const body = c.items.length ? `<div class="tiles${c.cols==4?' c4':''}">${tiles}</div>` :
     `<div class="empty-coll"><svg><use href="#folder"/></svg><div><b style="color:var(--ink);font-weight:500">Watch the edits in Drive</b><br><small>Videos play best in Google Drive.</small></div></div>`;
   const more = c.items.length>SHOW ? `<button class="btn btn-line btn-sm more">Show all ${c.items.length}</button>` : '';
