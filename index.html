@@ -337,12 +337,20 @@ section{padding:90px 0 0}
 .coll > p{font-size:13.5px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .coll.wide .tiles{grid-template-columns:repeat(6,1fr)}
+.tiles.c4{grid-template-columns:repeat(4,1fr)}
 .tile{position:relative;aspect-ratio:1/1;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--blush);padding:0}
 .tile img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
 .tile::after{content:attr(data-label);position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:11px;color:#fff;text-align:left;
   background:linear-gradient(transparent,rgba(42,31,43,.8));opacity:0;transform:translateY(8px);transition:all .35s}
 .tile:hover img{transform:scale(1.07)}
 .tile:hover::after{opacity:1;transform:none}
+.tile.vid{aspect-ratio:9/16;background:linear-gradient(160deg,#3a2c41,#1b1420)}
+.tile.vid.sq{aspect-ratio:1/1}
+.tile.vid img{object-position:center}
+.tile.vid::after{opacity:1;transform:none;font-weight:500}
+.tile .play{position:absolute;left:50%;top:46%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(255,255,255,.88);display:grid;place-items:center;box-shadow:0 10px 24px -10px rgba(0,0,0,.6);transition:transform .3s,background .3s}
+.tile .play::before{content:"";margin-left:3px;border-left:12px solid #8f6396;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.tile.vid:hover .play{transform:scale(1.12);background:#fff}
 .tile.more-hidden{display:none}
 .coll.open .tile.more-hidden{display:block}
 .coll-foot{display:flex;gap:10px;flex-wrap:wrap}
@@ -483,7 +491,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
   .desk{grid-template-columns:1fr}.desk-side{border-left:0;border-top:1px solid var(--line)}
   .todo li .tag{display:none}
   .bento,.skills{grid-template-columns:1fr}
-  .tiles,.coll.wide .tiles{grid-template-columns:1fr 1fr}
+  .tiles,.coll.wide .tiles,.tiles.c4{grid-template-columns:1fr 1fr}
   .trow{grid-template-columns:44px 1fr}
   .trow .val{grid-column:2;text-align:left}
   .logo b{display:none}
@@ -868,7 +876,7 @@ footer{margin-top:90px;border-top:1px solid var(--line);padding:40px 0 34px}
     <div class="head reveal">
       <span class="kicker"><svg><use href="#spark"/></svg>Portfolio</span>
       <h2 class="title">Selected <span class="script">work</span></h2>
-      <p class="sub">Real estate and condo layouts, email campaigns and listing graphics I designed. Click any piece to view it full size.</p>
+      <p class="sub">Real estate and condo layouts, email campaigns, video edits and listing graphics I created. Click any piece to view it full size.</p>
     </div>
 
     <!-- featured Canva deck -->
@@ -986,6 +994,14 @@ const DRIVE = "https://drive.google.com/drive/folders/";
 const COLLS = [
   {id:"email",cat:"Email marketing",title:"Email campaigns",wide:true,desc:"Newsletters, mentorship spotlights, event invitations and promotional emails: clear layouts, strong headlines and one focused call to action each.",folder:"1qsqWXslT01PqmxjlbRuTLeg8ehsT24Sz",
    items:[["Email 01","1JR0M8cAnCjQoUufjBGS75bRkM8SnlFsB"],["Email 02","16YDfDS1yauwO2e9OTC4kTBl16TB51FjB"],["Email 03","1MPmaJUcd_1-Q2puGizreF11AwA-9r46l"],["Email 04","1keigkHGt8tjgbTwaswhangbNMilz9dyH"],["Email 05","1TQ1YO5fyS4UvZh3Kyb7JEhwd2mZtwiR3"],["Email 06","1L0CR314JxVRSn8q4yDHBitm_1jBtj2GM"],["Email 07","1FwnHrlwH0tnnMK2blq2eLN-kCKeuw9hX"],["Email 08","1e73eWDDubHg73Q0jY6wl1gtp341Dd-SB"],["Email 09","1xICdDQybiM0KI0W4DVSwGMYy4VouvvoU"],["Email 10","1hrJCKcIRU34MOuuzeDXo0v-QGZnRuZ05"],["Email 11","1CTXDoqsJHJYkuTswPBkUI0ghvDrwxG6K"],["Email 12","1m21MH4p6N5w4t7zGYdi_5x-ps9rCuWFp"],["Email 13","1ktXHnjwul78mR97yLP-Hln20L2UmDkrF"],["Email 14","12BMxGOJlDem2RcJkWfFD4wf10rIcQ3V3"],["Email 15","1xcUMrW81bSPePhHSK5B5Q-f8vZN5nQX5"],["Real estate email","1z4p_tapL0ts5MtZEkZNL8xogqWNITgml"]]},
+  {id:"vid-fitness",cat:"Video editing",title:"Fitness videos",vid:true,desc:"Coaching promos, exercise tutorials and client testimonials for a fitness brand: tight cuts, captions and on-brand pacing.",folder:"1MS0GFgP1ziFJ2F3rjc3LT3KS6aaOxOiC",
+   items:[["Adding Value","1o1HiAdBV5RlmRhdQqkde690NiLFAtkrx"],["Back Squat tutorial","1KXgTVD4rBS1UpzdPyfnnb93Y1hUK4Sky"],["Brand story","1u582KgNrob1Fe3FL5YGLvdkFoaH7ifgA"],["Gym coaching promo","1k6gOV75hRcE9R1xwhpxKU3YwW_Hcvvqq"],["Client testimonials","1xEezzCcliKZJIznJ4h17RMnI3RjokjFP"],["Thrusters tutorial","1KlelBXbAhNGw-s0cSTvH_YCx7hRcLsWX"]]},
+  {id:"vid-shorts",cat:"Video editing",title:"Highlight shorts",vid:true,desc:"Short-form highlight edits in Premiere Pro: hooks in the first seconds, dynamic captions and scroll-stopping transitions.",folder:"1OmkRF6xhFLkmoYp5uMbTcC7MnBEQPuGK",
+   items:[["Creator highlight","1nrviS8GsUVC4CX4pphx7SmD2Illen4Pn"],["Scroll-stopper edit","1xF3sNUQUCeamyVvyBBbWnvOj57NFNbrG"],["Motivation 2.0","1f5Kdkwd2Vv_Gu6fqwZPgFkA5b_Fa8-Ct"],["Relationship advice","1S5nbWUsJre5Cz4CBJlfcDzcWJ2edu305"],["Barbershop highlight","1BSJvxAdWODZ1OizIKhxSjsxHJ1sX32lg"]]},
+  {id:"vid-reels",cat:"Video editing",title:"Reels",vid:true,cols:4,desc:"Vertical reels for social media: talking-head, motivational, promotional and testimonial content built for engagement.",folder:"1D0QPfpYyjvV80MYMtpyzNCeOxB-Sg2Uf",
+   items:[["Creator reel","1dKnlA7aOV_Bct6AQzS7-iSq4l7wKTiq3"],["Motivational reel","1-BasJcqeujS02LSQN2DCgHB85Z6JE6PU"],["Promotional reel","1KD2f5Nmwq_VNCoYFmDxUdYUA7qoG--EA"],["Testimonial reel","1NI5d3IoShfvyEds_u4Q1bjVnYpQKgTqr"]]},
+  {id:"vid-ads",cat:"Video editing",title:"Video ads",vid:true,square:true,desc:"Product and promo video ads for paid campaigns: clear offers, motion graphics and a strong closing call to action.",folder:"1wzYlka1I4JxwPM5_XvIYMljMqCblokCe",
+   items:[["Summer Sale ad","1sAMm1LYO9IcuoijjMA0uTGDk0apcwbdz"],["Product demo ad","1iZapkTqNjYBSr8i_haEPLwvtgxFA-000"],["Scooter promo ad","1ClCQRjwNAhessaWPyoPMtcDX6TPuYtg_"]]},
   {id:"realestate",cat:"Graphic design",title:"Real estate creatives",desc:"Listing graphics for real estate marketing: property photography, clean type and room for the key details.",folder:"1-FOQq9lDWPKl9h_c0fO1EEbNMwM_an3B",
    items:[["Real estate graphic 1","1cKiUktp7LqdtSr-PK666qML04mqfHoCX"],["Real estate graphic 2","1uB2bTv6tY-GOREUnaIy-_ujjUm_giPlS"],["Real estate graphic 3","1bfDI_B5USOoZm3GDcI-3B2IBU_WBQBdR"]]},
 ];
@@ -1001,8 +1017,8 @@ const countFor = cat => visible.filter(c=>cat==="All work"||c.cat===cat).reduce(
 filtersEl.innerHTML = cats.map((c,i)=>`<button class="filter${i?'':' on'}" data-cat="${c}">${c}<i>${visible.filter(x=>c==="All work"||x.cat===c).length}</i></button>`).join('');
 
 collsEl.innerHTML = visible.map(c=>{
-  const tiles = c.items.map((it,i)=>`<button class="tile${i>=SHOW?' more-hidden':''}" data-coll="${c.id}" data-i="${i}" data-label="${it[0]}" aria-label="View ${it[0]}"><img loading="lazy" src="${thumb(it[1])}" alt="${it[0]}"></button>`).join('');
-  const body = c.items.length ? `<div class="tiles">${tiles}</div>` :
+  const tiles = c.items.map((it,i)=>`<button class="tile${c.vid?(c.square?' vid sq':' vid'):''}${i>=SHOW?' more-hidden':''}" data-coll="${c.id}" data-i="${i}" data-label="${it[0]}" aria-label="View ${it[0]}"><img loading="lazy" src="${thumb(it[1])}" alt="${it[0]}">${c.vid?'<span class="play" aria-hidden="true"></span>':''}</button>`).join('');
+  const body = c.items.length ? `<div class="tiles${c.cols==4?' c4':''}">${tiles}</div>` :
     `<div class="empty-coll"><svg><use href="#folder"/></svg><div><b style="color:var(--ink);font-weight:500">Watch the edits in Drive</b><br><small>Videos play best in Google Drive.</small></div></div>`;
   const more = c.items.length>SHOW ? `<button class="btn btn-line btn-sm more">Show all ${c.items.length}</button>` : '';
   return `<article class="panel coll${c.wide?' wide':''} reveal" data-cat="${c.cat}" data-id="${c.id}">
